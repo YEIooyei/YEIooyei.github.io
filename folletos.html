@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Folletos – CEAPS Lomas de Tecámac</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--verde:#0d9488;--verde-dark:#0f766e;--verde-deep:#065f46;--verde-light:#99f6e4;--verde-pale:#d1fae5;--crema:#fafdf9;--crema-dark:#f0fdf4;--blanco:#ffffff;--oscuro:#0a1f1a;--gris:#4b6358;--gris-light:#94a3b8;--grad-principal:linear-gradient(135deg,#0d9488 0%,#059669 50%,#0284c7 100%);--sombra:0 4px 24px rgba(13,148,136,.15);--sombra-hover:0 12px 40px rgba(13,148,136,.3);}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;background:var(--crema);color:var(--oscuro);overflow-x:hidden;line-height:1.6;}
+    nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:2px solid var(--verde-pale);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:74px;box-shadow:0 2px 20px rgba(13,148,136,.1);}
+    .nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .logo-sello{width:48px;height:48px;border-radius:12px;background:var(--grad-principal);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(13,148,136,.4);border:2px solid rgba(255,255,255,.3);position:relative;overflow:hidden;}
+    .logo-sello::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.05) 4px,rgba(255,255,255,.05) 8px);}
+    .logo-sello-text{font-family:'Fraunces',serif;color:#fff;font-size:15px;font-weight:900;line-height:1;position:relative;z-index:1;}
+    .logo-sello-sub{font-family:'Outfit',sans-serif;color:rgba(255,255,255,.8);font-size:7px;font-weight:500;letter-spacing:1px;position:relative;z-index:1;}
+    .logo-info{display:flex;flex-direction:column;}
+    .logo-nombre{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--verde-dark);font-weight:700;line-height:1.1;}
+    .logo-sub-txt{font-size:.68rem;color:var(--gris);font-weight:400;letter-spacing:.3px;}
+    .nav-links{display:flex;gap:4px;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--gris);font-size:.87rem;font-weight:500;padding:8px 18px;border-radius:8px;transition:all .25s;}
+    .nav-links a:hover{color:var(--verde-dark);background:var(--verde-pale);}
+    .nav-links a.active{color:#fff;background:var(--verde);box-shadow:0 3px 10px rgba(13,148,136,.3);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+    .hamburger span{width:22px;height:2px;background:var(--verde);border-radius:2px;}
+    .page-hero{padding-top:74px;min-height:360px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+    .ph-izq{background:var(--oscuro);padding:70px 6% 70px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .ph-izq::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(13,148,136,.25),transparent 60%);}
+    .ph-izq::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;}
+    .ph-content{position:relative;z-index:2;}
+    .breadcrumb{font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:18px;}
+    .breadcrumb a{color:var(--verde-light);text-decoration:none;}
+    .ph-izq h1{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.1;}
+    .ph-izq h1 em{font-style:italic;color:var(--verde-light);}
+    .ph-izq p{color:rgba(255,255,255,.55);font-size:.97rem;max-width:460px;margin-top:14px;line-height:1.8;}
+    .ph-anclas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+    .ph-ancla{display:inline-block;padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15);transition:all .25s;}
+    .ph-ancla:hover{background:rgba(13,148,136,.3);color:#fff;border-color:var(--verde);}
+    .ph-der{background:var(--crema-dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .ph-der::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(13,148,136,.12),transparent 60%);}
+    .ph-cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:40px;max-width:380px;width:100%;position:relative;z-index:1;}
+    .ph-cat-card{background:#fff;border-radius:16px;padding:20px 18px;text-align:center;border:2px solid var(--verde-pale);box-shadow:var(--sombra);transition:border-color .3s,transform .3s;cursor:pointer;}
+    .ph-cat-card:hover{border-color:var(--verde);transform:translateY(-4px);}
+    .ph-cat-icon{font-size:1.8rem;margin-bottom:8px;}
+    .ph-cat-card h4{font-family:'Fraunces',serif;font-size:.95rem;color:var(--oscuro);margin-bottom:3px;}
+    .ph-cat-card p{font-size:.72rem;color:var(--gris);}
+    .sec-etiqueta{font-size:.78rem;color:var(--verde);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;}
+    .sec-titulo{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:14px;line-height:1.15;}
+    .sec-titulo em{color:var(--verde);font-style:italic;}
+    .filtros-section{padding:50px 5% 0;max-width:1300px;margin:0 auto;}
+    .filtros-wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .filtro-btn{padding:10px 22px;border-radius:8px;font-size:.86rem;font-weight:600;font-family:'Outfit',sans-serif;border:2px solid rgba(13,148,136,.2);color:var(--gris);background:#fff;cursor:pointer;transition:all .25s;box-shadow:var(--sombra);}
+    .filtro-btn:hover{border-color:var(--verde);color:var(--verde-dark);background:var(--verde-pale);}
+    .filtro-btn.activo{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:0 4px 14px rgba(13,148,136,.3);}
+    #destacados{scroll-margin-top:80px;}
+    .car-fol-section{padding:60px 5%;max-width:1300px;margin:0 auto;}
+    .car-fol-wrap{position:relative;overflow:hidden;border-radius:24px;border:3px solid var(--verde-pale);box-shadow:var(--sombra-hover);}
+    .car-fol-pista{display:flex;transition:transform .6s cubic-bezier(.77,0,.18,1);}
+    .car-fol-slide{min-width:100%;display:grid;grid-template-columns:1fr 1.2fr;}
+    .car-fol-img{min-height:380px;overflow:hidden;position:relative;background:linear-gradient(145deg,#d1fae5,#a7f3d0);display:flex;align-items:center;justify-content:center;}
+    .car-fol-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .car-fol-placeholder{text-align:center;padding:40px;color:var(--verde-dark);}
+    .car-fol-placeholder div{font-size:4rem;margin-bottom:12px;}
+    .car-fol-placeholder p{font-size:.82rem;color:var(--gris);}
+    .car-fol-badge{position:absolute;top:18px;left:18px;z-index:2;padding:5px 14px;border-radius:50px;font-size:.74rem;font-weight:700;backdrop-filter:blur(10px);}
+    .b-vac{background:rgba(22,163,74,.9);color:#fff;}.b-plan{background:rgba(157,23,77,.9);color:#fff;}.b-camp{background:rgba(37,99,235,.9);color:#fff;}.b-info{background:rgba(146,64,14,.9);color:#fff;}
+    .car-fol-content{background:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--verde);}
+    .car-fol-num{font-family:'Fraunces',serif;font-size:3.5rem;color:var(--verde-pale);font-weight:900;line-height:1;margin-bottom:8px;}
+    .car-fol-content h2{font-family:'Fraunces',serif;font-size:1.8rem;margin-bottom:14px;}
+    .car-fol-content h2 em{color:var(--verde);font-style:italic;}
+    .car-fol-content p{font-size:.92rem;color:var(--gris);line-height:1.8;margin-bottom:20px;}
+    .car-fol-link{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:8px;background:var(--verde);color:#fff;text-decoration:none;font-size:.87rem;font-weight:600;width:fit-content;transition:all .25s;}
+    .car-fol-link:hover{background:var(--verde-dark);transform:translateY(-2px);}
+    .car-fol-controles{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px;}
+    .car-fol-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--verde-pale);background:#fff;color:var(--verde-dark);font-size:1.2rem;cursor:pointer;transition:all .25s;box-shadow:var(--sombra);display:flex;align-items:center;justify-content:center;}
+    .car-fol-btn:hover{background:var(--verde);color:#fff;border-color:var(--verde);}
+    .car-fol-dots{display:flex;gap:10px;align-items:center;}
+    .car-fol-dot{width:32px;height:5px;border-radius:3px;background:rgba(13,148,136,.2);border:none;cursor:pointer;transition:all .3s;}
+    .car-fol-dot.activo{background:var(--verde);width:48px;}
+    #todos{scroll-margin-top:80px;}
+    .grilla-section{padding:60px 5% 80px;max-width:1300px;margin:0 auto;}
+    .grilla-folletos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:36px;}
+    .fol-card{background:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--verde-pale);box-shadow:var(--sombra);transition:transform .35s,box-shadow .35s,border-color .35s;}
+    .fol-card:hover{transform:translateY(-8px);box-shadow:var(--sombra-hover);border-color:var(--verde);}
+    .fol-img{height:280px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;}
+    .fol-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+    .fol-card:hover .fol-img img{transform:scale(1.05);}
+    .fol-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--verde-dark);padding:20px;text-align:center;}
+    .fol-img-placeholder div{font-size:3rem;}
+    .fol-img-placeholder p{font-size:.75rem;color:var(--gris);}
+    .fol-badge{position:absolute;top:12px;left:12px;z-index:2;padding:4px 12px;border-radius:50px;font-size:.7rem;font-weight:700;}
+    .barra-fol{height:4px;}
+    .barra-vac{background:linear-gradient(90deg,#16a34a,#22c55e);}.barra-plan{background:linear-gradient(90deg,#9d174d,#ec4899);}.barra-camp{background:linear-gradient(90deg,#1d4ed8,#60a5fa);}.barra-info{background:linear-gradient(90deg,#92400e,#f59e0b);}
+    .fol-body{padding:18px 22px 22px;}
+    .fol-body h3{font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:7px;}
+    .fol-body p{font-size:.85rem;color:var(--gris);line-height:1.7;}
+    .cta-section{background:var(--oscuro);padding:80px 5%;position:relative;overflow:hidden;}
+    .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(13,148,136,.2),transparent 60%);}
+    .cta-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+    .cta-inner h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;margin-bottom:16px;}
+    .cta-inner h2 em{font-style:italic;color:var(--verde-light);}
+    .cta-inner p{color:rgba(255,255,255,.55);font-size:.97rem;line-height:1.8;margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto;}
+    .btn-cta-borde{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.25);transition:all .3s;}
+    .btn-cta-borde:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);}
+    footer{background:var(--oscuro);color:rgba(255,255,255,.65);padding:60px 5% 32px;position:relative;overflow:hidden;}
+    footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-principal);}
+    .footer-inner{max-width:1300px;margin:0 auto;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;margin-bottom:40px;}
+    .footer-marca p{font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.45);margin-top:16px;max-width:380px;}
+    hr.footer-divide{border:none;border-top:1px solid rgba(255,255,255,.08);margin:0 0 24px;}
+    .footer-col h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:16px;}
+    .footer-col p,.footer-col a{display:block;font-size:.84rem;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:9px;line-height:1.6;transition:color .2s;}
+    .footer-col a:hover{color:var(--verde-light);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:10px;}
+    .footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none;}
+    .footer-bottom a:hover{color:var(--verde-light);}
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){.page-hero,.car-fol-slide{grid-template-columns:1fr;}.ph-der{min-height:220px;}.car-fol-img{min-height:220px;}.footer-grid{grid-template-columns:1fr;}.nav-links{display:none;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);}.nav-links.open{display:flex;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div>
+    <div class="logo-info"><span class="logo-nombre">CEAPS</span><span class="logo-sub-txt">Lomas de Tecámac</span></div>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="folletos.html" class="active">Folletos</a></li>
+    <li><a href="contactanos.html">Contáctanos</a></li>
+  </ul>
+</nav>
+
+<section class="page-hero">
+  <div class="ph-izq">
+    <div class="ph-content">
+      <p class="breadcrumb"><a href="index.html">Inicio</a> / Folletos</p>
+      <h1>Folletos e <em>información</em><br>de salud</h1>
+      <p>Campañas de vacunación, planificación familiar, salud preventiva y más. Todo el material informativo del CEAPS en un solo lugar.</p>
+      <div class="ph-anclas">
+        <a href="#destacados" class="ph-ancla">⭐ Destacados</a>
+        <a href="#todos" class="ph-ancla">📋 Todos los folletos</a>
+        <a href="servicios.html" class="ph-ancla">⚕️ Ver servicios</a>
+      </div>
+    </div>
+  </div>
+  <div class="ph-der">
+    <div class="ph-cats">
+      <div class="ph-cat-card" onclick="filtrar('vac',this)"><div class="ph-cat-icon">💉</div><h4>Vacunación</h4><p>Infantil y adultos</p></div>
+      <div class="ph-cat-card" onclick="filtrar('plan',this)"><div class="ph-cat-icon">👨‍👩‍👧</div><h4>Planificación</h4><p>Familiar</p></div>
+      <div class="ph-cat-card" onclick="filtrar('camp',this)"><div class="ph-cat-icon">📣</div><h4>Campañas</h4><p>Salud preventiva</p></div>
+      <div class="ph-cat-card" onclick="filtrar('info',this)"><div class="ph-cat-icon">ℹ️</div><h4>Información</h4><p>General</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="filtros-section reveal">
+  <div class="filtros-wrap">
+    <button class="filtro-btn activo" onclick="filtrar('all',this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('vac',this)">💉 Vacunación</button>
+    <button class="filtro-btn" onclick="filtrar('plan',this)">👨‍👩‍👧 Planificación Familiar</button>
+    <button class="filtro-btn" onclick="filtrar('camp',this)">📣 Campañas</button>
+    <button class="filtro-btn" onclick="filtrar('info',this)">ℹ️ Información General</button>
+  </div>
+</div>
+
+<section id="destacados" class="car-fol-section">
+  <div class="reveal">
+    <p class="sec-etiqueta">Folletos Destacados</p>
+    <h2 class="sec-titulo">Material <em>informativo</em> del CEAPS</h2>
+  </div>
+  <div class="car-fol-wrap reveal">
+    <div class="car-fol-pista" id="carFolPista">
+      <div class="car-fol-slide"><div class="car-fol-img" style="background:linear-gradient(145deg,#d1fae5,#a7f3d0);"><img src="img,jpn/vacuinfan.jpg" alt="Vacunación Infantil" onerror="this.style.display='none'"/><div class="car-fol-placeholder"><div></div><p></p></div><span class="car-fol-badge b-vac">💉 Vacunación</span></div><div class="car-fol-content"><div class="car-fol-num">01</div><h2>Vacunación <em>Infantil</em></h2><p>Protege a los más pequeños del hogar. El CEAPS cuenta con el esquema completo de vacunación para niños desde recién nacidos, de forma gratuita.</p><a href="servicios.html#adicionales" class="car-fol-link">Ver servicio de vacunación →</a></div></div>
+      <div class="car-fol-slide"><div class="car-fol-img" style="background:linear-gradient(145deg,#ecfdf5,#d1fae5);"><img src="img,jpn/vacuadulto.jpg" alt="Vacunación Adultos" onerror="this.style.display='none'"/><div class="car-fol-placeholder"><div></div><p></p></div><span class="car-fol-badge b-vac">💉 Vacunación</span></div><div class="car-fol-content"><div class="car-fol-num">02</div><h2>Vacunación para <em>Adultos</em></h2><p>La salud no tiene edad. Conoce las vacunas recomendadas para adultos y adultos mayores disponibles en el CEAPS sin costo alguno.</p><a href="servicios.html#adicionales" class="car-fol-link">Ver servicio →</a></div></div>
+      <div class="car-fol-slide"><div class="car-fol-img" style="background:linear-gradient(145deg,#fce7f3,#fbcfe8);"><img src="img,jpn/planificacion.jpg" alt="Planificación Familiar" onerror="this.style.display='none'"/><div class="car-fol-placeholder"><div></div><p></p></div><span class="car-fol-badge b-plan">👨‍👩‍👧 Planificación</span></div><div class="car-fol-content"><div class="car-fol-num">03</div><h2>Planificación <em>Familiar</em></h2><p>Conoce los métodos anticonceptivos disponibles y cómo acceder a ellos de forma gratuita en el CEAPS. Orientación confidencial para toda la familia.</p><a href="servicios.html#adicionales" class="car-fol-link">Ver servicio →</a></div></div>
+    </div>
+    <button class="car-fol-btn" style="position:absolute;top:50%;left:16px;transform:translateY(-50%);" onclick="moverFol(-1)">&#8249;</button>
+    <button class="car-fol-btn" style="position:absolute;top:50%;right:16px;transform:translateY(-50%);" onclick="moverFol(1)">&#8250;</button>
+  </div>
+  <div class="car-fol-controles"><div class="car-fol-dots" id="carFolDots"></div></div>
+</section>
+
+<section id="todos" class="grilla-section">
+  <div class="reveal">
+    <p class="sec-etiqueta">Todos los Folletos</p>
+    <h2 class="sec-titulo">Biblioteca de <em>material informativo</em></h2>
+  </div>
+  <div class="grilla-folletos" id="grillaFolletos">
+    <div class="fol-card reveal" data-cat="vac"><div class="fol-img" style="background:linear-gradient(145deg,#d1fae5,#a7f3d0);"><img src="img,jpn/vacin.jpg" alt="Vacunación Infantil" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-vac">💉 Vacunación</span></div><div class="barra-fol barra-vac"></div><div class="fol-body"><h3>Vacunación Infantil</h3><p>Esquema completo de vacunas para niños. Protege a tu hijo desde recién nacido.</p></div></div>
+    <div class="fol-card reveal" data-cat="vac"><div class="fol-img" style="background:linear-gradient(145deg,#ecfdf5,#d1fae5);"><img src="img,jpn/adul.jpg" alt="Vacunación Adultos" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-vac">💉 Vacunación</span></div><div class="barra-fol barra-vac"></div><div class="fol-body"><h3>Vacunación para Adultos</h3><p>Inmunizaciones recomendadas para adultos mayores y población general.</p></div></div>
+    <div class="fol-card reveal" data-cat="plan"><div class="fol-img" style="background:linear-gradient(145deg,#fce7f3,#fbcfe8);"><img src="img,jpn/plani.jpg" alt="Planificación Familiar" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-plan">👨‍👩‍👧 Planificación</span></div><div class="barra-fol barra-plan"></div><div class="fol-body"><h3>Planificación Familiar</h3><p>Métodos anticonceptivos disponibles y orientación confidencial gratuita.</p></div></div>
+    <div class="fol-card reveal" data-cat="camp"><div class="fol-img" style="background:linear-gradient(145deg,#dbeafe,#bfdbfe);"><img src="img,jpn/preven.jpg" alt="Campaña Preventiva" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-camp">📣 Campaña</span></div><div class="barra-fol barra-camp"></div><div class="fol-body"><h3>Campaña de Salud Preventiva</h3><p>Jornadas de chequeos gratuitos y orientación médica para toda la comunidad.</p></div></div>
+    <div class="fol-card reveal" data-cat="info"><div class="fol-img" style="background:linear-gradient(145deg,#fef3c7,#fde68a);"><img src="img,jpn/grat.jpg" alt="Servicios sin Seguro" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-info">ℹ️ Información</span></div><div class="barra-fol barra-info"></div><div class="fol-body"><h3>Servicios sin Seguro Médico</h3><p>Todos los servicios a los que puedes acceder sin necesidad de seguro médico.</p></div></div>
+    <div class="fol-card reveal" data-cat="camp"><div class="fol-img" style="background:linear-gradient(145deg,#e0f2fe,#bae6fd);"><img src="img,jpn/bucal.jpg" alt="Salud Bucal" onerror="this.style.display='none'"/><div class="fol-img-placeholder"><div></div><p></p></div><span class="fol-badge b-camp">📣 Campaña</span></div><div class="barra-fol barra-camp"></div><div class="fol-body"><h3>Campaña de Salud Bucal</h3><p>Cuidados preventivos para mantener una buena salud bucal en toda la familia.</p></div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <p class="sec-etiqueta" style="color:var(--verde-light);text-align:center;">¿Necesitas más información?</p>
+    <h2>Contáctanos y te <em>orientamos</em></h2>
+    <p>Nuestro equipo está disponible para resolver tus dudas sobre campañas, vacunación y servicios del CEAPS.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="servicios.html" class="btn-cta-borde">⚕️ Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-marca">
+        <a href="index.html" class="nav-logo"><div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div><div class="logo-info"><span class="logo-nombre" style="color:var(--verde-light);">CEAPS</span><span class="logo-sub-txt" style="color:rgba(255,255,255,.35);">Lomas de Tecámac</span></div></a>
+        <p>Centro Especializado de Atención Primaria a la Salud. Comprometidos con el bienestar de nuestra comunidad los 365 días del año.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📞 <a href="tel:+525591319932">+52 55 9131 9932</a></p>
+        <p>💬 <a href="https://wa.me/525514061401">+52 55 1406 1401</a></p>
+        <p>✉️ <a href="mailto:ceapslomasdetecamac@gmail.com">ceapslomasdetecamac@gmail.com</a></p>
+        <p>📍 Vicente Suárez esq. Geranios s/n, Lomas de Tecámac, 55765, Méx.</p>
+      </div>
+    </div>
+    <hr class="footer-divide"/>
+    <div class="footer-bottom">
+      <span>© 2026 CEAPS Lomas de Tecámac. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px;"><a href="#">Aviso de privacidad</a><a href="#">Términos y condiciones</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+  const obs = new IntersectionObserver(e => e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+  const folPista  = document.getElementById('carFolPista');
+  const folDots   = document.getElementById('carFolDots');
+  const folSlides = folPista.querySelectorAll('.car-fol-slide');
+  let folActual = 0;
+  folSlides.forEach((_,i)=>{
+    const d = document.createElement('button');
+    d.className = 'car-fol-dot'+(i===0?' activo':'');
+    d.addEventListener('click',()=>irFol(i));
+    folDots.appendChild(d);
+  });
+  function moverFol(dir){ folActual=(folActual+dir+folSlides.length)%folSlides.length; irFol(folActual); }
+  function irFol(i){ folActual=i; folPista.style.transform=`translateX(-${i*100}%)`; folDots.querySelectorAll('.car-fol-dot').forEach((d,j)=>d.classList.toggle('activo',j===i)); }
+  setInterval(()=>moverFol(1),5000);
+  function filtrar(cat, btn) {
+    document.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('activo'));
+    if(btn && btn.classList.contains('filtro-btn')) btn.classList.add('activo');
+    document.querySelectorAll('.fol-card').forEach(c=>{
+      if(cat==='all' || c.dataset.cat===cat){ c.style.display=''; } else { c.style.display='none'; }
+    });
+  }
+</script>
+</body>
+</html>

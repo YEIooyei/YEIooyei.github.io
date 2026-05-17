@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CEAPS Lomas de Tecámac – Centro de Salud Comunitario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde:        #0d9488;
+      --verde-dark:   #0f766e;
+      --verde-deep:   #065f46;
+      --verde-light:  #99f6e4;
+      --verde-pale:   #d1fae5;
+      --azul:         #0284c7;
+      --crema:        #fafdf9;
+      --crema-dark:   #f0fdf4;
+      --blanco:       #ffffff;
+      --oscuro:       #0a1f1a;
+      --gris:         #4b6358;
+      --gris-light:   #94a3b8;
+      --grad-principal: linear-gradient(135deg, #0d9488 0%, #059669 50%, #0284c7 100%);
+      --grad-suave:     linear-gradient(135deg, #d1fae5 0%, #e0f2fe 100%);
+      --sombra:       0 4px 24px rgba(13,148,136,.15);
+      --sombra-hover: 0 12px 40px rgba(13,148,136,.3);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--crema); color: var(--oscuro); overflow-x: hidden; line-height: 1.6; }
+    nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255,255,255,.96); backdrop-filter: blur(20px); border-bottom: 2px solid var(--verde-pale); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 74px; box-shadow: 0 2px 20px rgba(13,148,136,.1); }
+    .nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+    .logo-sello { width: 48px; height: 48px; border-radius: 12px; background: var(--grad-principal); display: flex; flex-direction:column; align-items:center; justify-content:center; box-shadow: 0 4px 14px rgba(13,148,136,.4); border: 2px solid rgba(255,255,255,.3); position: relative; overflow: hidden; }
+    .logo-sello::before { content:''; position:absolute; inset:0; background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,.05) 4px, rgba(255,255,255,.05) 8px); }
+    .logo-sello-text { font-family:'Fraunces',serif; color:#fff; font-size:15px; font-weight:900; line-height:1; position:relative; z-index:1; }
+    .logo-sello-sub  { font-family:'Outfit',sans-serif; color:rgba(255,255,255,.8); font-size:7px; font-weight:500; letter-spacing:1px; position:relative; z-index:1; }
+    .logo-info { display:flex; flex-direction:column; }
+    .logo-nombre { font-family:'Fraunces',serif; font-size:1.1rem; color:var(--verde-dark); font-weight:700; line-height:1.1; }
+    .logo-sub    { font-size:.68rem; color:var(--gris); font-weight:400; letter-spacing:.3px; }
+    .nav-links { display:flex; gap:4px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--gris); font-size:.87rem; font-weight:500; padding:8px 18px; border-radius:8px; transition: all .25s; }
+    .nav-links a:hover { color:var(--verde-dark); background:var(--verde-pale); }
+    .nav-links a.active { color:var(--blanco); background:var(--verde); box-shadow: 0 3px 10px rgba(13,148,136,.3); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; }
+    .hamburger span { width:22px; height:2px; background:var(--verde); border-radius:2px; transition:.3s; }
+    .hero { min-height: 100vh; padding-top: 74px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: visible; background: var(--crema); }
+    .hero-left { background: var(--oscuro); padding: 80px 6% 80px 7%; display: flex; flex-direction:column; justify-content:center; position: relative; overflow:hidden; }
+    .hero-left::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(13,148,136,.3) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(2,132,199,.2) 0%, transparent 50%); }
+    .hero-left::after { content:''; position:absolute; inset:0; background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px; }
+    .hero-left-content { position:relative; z-index:2; }
+    .hero-chip { display: inline-flex; align-items:center; gap:8px; background: rgba(13,148,136,.2); border: 1px solid rgba(153,246,228,.3); padding: 6px 16px; border-radius:50px; font-size:.78rem; color:var(--verde-light); font-weight:600; letter-spacing:.5px; text-transform:uppercase; margin-bottom: 28px; }
+    .chip-dot { width:7px; height:7px; background:var(--verde-light); border-radius:50%; animation:parpadeo 1.5s infinite; }
+    @keyframes parpadeo { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+    .hero-titulo { font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 1.1; color: #fff; margin-bottom: 20px; }
+    .hero-titulo em { font-style:italic; color:var(--verde-light); }
+    .hero-desc { font-size:1rem; color:rgba(255,255,255,.6); line-height:1.8; margin-bottom:36px; max-width:480px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background:rgba(255,255,255,.1); border-radius: 14px; overflow:hidden; margin-top: 40px; }
+    .stat { background: rgba(255,255,255,.05); padding: 18px 16px; text-align:center; backdrop-filter:blur(10px); transition: background .3s; }
+    .stat:hover { background: rgba(13,148,136,.2); }
+    .stat-num { font-family:'Fraunces',serif; font-size:2rem; color:var(--verde-light); font-weight:700; line-height:1; }
+    .stat-lbl { font-size:.72rem; color:rgba(255,255,255,.5); font-weight:500; margin-top:4px; letter-spacing:.3px; }
+    .hero-right { background: var(--crema-dark); position: relative; overflow: visible; display: flex; align-items:center; justify-content:center; }
+    .hero-right::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 70% 30%, rgba(13,148,136,.12) 0%, transparent 60%), radial-gradient(circle at 20% 70%, rgba(2,132,199,.08) 0%, transparent 50%); pointer-events:none; }
+    .hero-img-frame { width: 72%; max-width:400px; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(13,148,136,.2); position: relative; z-index:1; border: 3px solid rgba(255,255,255,.8); }
+    .hero-img-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .img-placeholder { width:100%; height:100%; background: linear-gradient(145deg, #d1fae5, #a7f3d0); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--verde-dark); }
+    .img-placeholder svg { width:56px; height:56px; opacity:.5; }
+    .img-placeholder p { font-size:.82rem; color:var(--gris); text-align:center; line-height:1.5; }
+    .float-card { position: absolute; z-index:10; background: #fff; border-radius: 16px; padding: 12px 18px; box-shadow: 0 8px 32px rgba(0,0,0,.18); display: flex; align-items:center; gap:10px; border: 1px solid rgba(13,148,136,.15); }
+    .float-card-icon { width:38px; height:38px; border-radius:10px; background: var(--grad-principal); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .float-card-txt strong { display:block; font-size:.88rem; color:var(--oscuro); }
+    .float-card-txt span   { font-size:.75rem; color:var(--gris-light); }
+    .fc-horario { bottom: 12%; left: -10px; animation: flotar 4s ease-in-out infinite; }
+    .fc-seguro  { top: 12%; right: -10px; animation: flotar 4s ease-in-out infinite; animation-delay:-2s; }
+    @keyframes flotar { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+    #servicios { scroll-margin-top: 80px; }
+    .servicios-section { padding: 80px 5%; max-width:1300px; margin:0 auto; }
+    .sec-etiqueta { font-size:.78rem; color:var(--verde); font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:10px; }
+    .sec-titulo { font-family:'Fraunces',serif; font-size: clamp(1.9rem,3vw,2.6rem); margin-bottom:14px; line-height:1.15; }
+    .sec-titulo em { color:var(--verde); font-style:italic; }
+    .sec-desc { color:var(--gris); font-size:.97rem; max-width:560px; line-height:1.8; }
+    .tabla-horarios { width:100%; border-collapse:separate; border-spacing:0; margin-top: 40px; border-radius: 16px; overflow:hidden; box-shadow: var(--sombra); border: 1px solid rgba(13,148,136,.15); }
+    .tabla-horarios thead tr { background: var(--verde); }
+    .tabla-horarios thead th { padding: 16px 20px; color:#fff; font-size:.82rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; text-align:left; }
+    .tabla-horarios thead th:nth-child(3) { text-align:center; }
+    .tabla-horarios tbody tr { transition: background .2s; }
+    .tabla-horarios tbody tr:nth-child(even) { background:#f8fffe; }
+    .tabla-horarios tbody tr:hover { background:var(--verde-pale); }
+    .tabla-horarios td { padding: 15px 20px; font-size:.9rem; color:var(--oscuro); border-bottom: 1px solid rgba(13,148,136,.08); }
+    .tabla-horarios td:nth-child(3) { text-align:center; }
+    .tabla-horarios tbody td:first-child { border-left: 4px solid var(--verde); font-weight:600; }
+    .badge-tabla { display:inline-block; padding:3px 12px; border-radius:50px; font-size:.72rem; font-weight:700; }
+    .badge-24  { background:#dcfce7; color:#166534; }
+    .badge-lv  { background:#dbeafe; color:#1e40af; }
+    .badge-esp { background:#fef3c7; color:#92400e; }
+    #galeria { scroll-margin-top: 80px; }
+    .galeria-section { padding: 80px 5%; max-width:1300px; margin:0 auto; }
+    .galeria-grid { display:grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 12px; margin-top:40px; border-radius: 20px; overflow:hidden; border: 3px solid var(--verde-pale); box-shadow: var(--sombra); }
+    .gal-item { overflow:hidden; position:relative; background:linear-gradient(145deg, #d1fae5, #a7f3d0); cursor:pointer; }
+    .gal-item:first-child { grid-row: span 2; }
+    .gal-item img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s; }
+    .gal-item:hover img { transform:scale(1.06); }
+    .gal-overlay { position:absolute; inset:0; background:linear-gradient(transparent 40%, rgba(6,95,70,.85)); display:flex; align-items:flex-end; padding:18px; opacity:0; transition: opacity .35s; }
+    .gal-item:hover .gal-overlay { opacity:1; }
+    .gal-overlay span { color:#fff; font-weight:600; font-size:.9rem; }
+    .gal-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--verde-dark); }
+    .gal-placeholder svg { width:32px; height:32px; opacity:.4; }
+    .gal-placeholder p { font-size:.75rem; color:var(--gris); text-align:center; }
+    .sin-seguro-section { padding: 80px 5%; background: var(--crema-dark); position:relative; overflow:hidden; }
+    .sin-seguro-section::before { content:''; position:absolute; top:-100px; right:-100px; width:500px; height:500px; background:radial-gradient(circle, rgba(13,148,136,.1), transparent); border-radius:50%; }
+    .sin-seguro-inner { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .sin-seguro-texto h2 { font-family:'Fraunces',serif; font-size:clamp(1.8rem,2.8vw,2.4rem); line-height:1.2; margin-bottom:18px; }
+    .sin-seguro-texto h2 em { color:var(--verde); font-style:italic; }
+    .sin-seguro-texto p { color:var(--gris); line-height:1.8; font-size:.97rem; margin-bottom:28px; }
+    .beneficios-lista { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+    .beneficio-item { display:flex; align-items:center; gap:14px; padding:14px 18px; background:#fff; border-radius:12px; border-left: 4px solid var(--verde); box-shadow: 0 2px 8px rgba(13,148,136,.08); font-size:.9rem; font-weight:500; color:var(--oscuro); transition: transform .25s, box-shadow .25s; }
+    .beneficio-item:hover { transform:translateX(6px); box-shadow: 0 4px 16px rgba(13,148,136,.15); }
+    .beneficio-icon { font-size:1.3rem; flex-shrink:0; }
+    .sin-seguro-img { border-radius:24px; overflow:hidden; box-shadow: var(--sombra-hover); aspect-ratio:4/3; border:3px solid var(--verde-pale); background:linear-gradient(145deg, #d1fae5, #a7f3d0); display:flex; align-items:center; justify-content:center; position:relative; }
+    .sin-seguro-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .img-float { position:absolute; bottom:-20px; left:-20px; background:#fff; border-radius:14px; padding:14px 20px; box-shadow: 0 8px 28px rgba(0,0,0,.15); display:flex; align-items:center; gap:10px; border:2px solid var(--verde-pale); }
+    .img-float-icon { width:40px; height:40px; border-radius:10px; background:var(--grad-principal); display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+    .img-float-txt strong { display:block; font-size:.88rem; color:var(--oscuro); }
+    .img-float-txt span { font-size:.75rem; color:var(--gris-light); }
+    .btn-contacto { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; border-radius:10px; background:var(--verde); color:#fff; text-decoration:none; font-weight:600; font-size:.95rem; box-shadow: 0 6px 20px rgba(13,148,136,.35); transition: all .3s; }
+    .btn-contacto:hover { background:var(--verde-dark); transform:translateY(-3px); box-shadow: 0 10px 30px rgba(13,148,136,.5); }
+    .noticias-section { padding:80px 5%; max-width:1300px; margin:0 auto; }
+    .noticias-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; margin-top:40px; }
+    .noticia-card { background:#fff; border-radius:18px; overflow:hidden; border:1px solid rgba(13,148,136,.1); box-shadow: var(--sombra); transition: transform .3s, box-shadow .3s; }
+    .noticia-card:hover { transform:translateY(-6px); box-shadow:var(--sombra-hover); }
+    .noticia-top-bar { height:5px; background:var(--grad-principal); }
+    .noticia-top-bar.amarillo { background:linear-gradient(90deg,#f59e0b,#fbbf24); }
+    .noticia-body { padding:24px 26px; }
+    .noticia-tag { display:inline-block; padding:3px 12px; border-radius:50px; font-size:.72rem; font-weight:700; margin-bottom:12px; }
+    .tag-vac  { background:#dcfce7; color:#166534; }
+    .tag-aviso{ background:#fee2e2; color:#991b1b; }
+    .noticia-body h3 { font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:10px; }
+    .noticia-body p  { font-size:.87rem; color:var(--gris); line-height:1.7; }
+    footer { background:var(--oscuro); color:rgba(255,255,255,.65); padding:60px 5% 32px; position:relative; overflow:hidden; }
+    footer::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--grad-principal); }
+    .footer-inner { max-width:1300px; margin:0 auto; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr; gap:48px; margin-bottom:40px; }
+    .footer-marca p { font-size:.85rem; line-height:1.9; color:rgba(255,255,255,.45); margin-top:16px; max-width:380px; }
+    .footer-divide { border:none; border-top:1px solid rgba(255,255,255,.08); margin:0 0 24px; }
+    .footer-col h4 { color:#fff; font-size:.9rem; font-weight:700; margin-bottom:16px; letter-spacing:.3px; }
+    .footer-col p, .footer-col a { display:block; font-size:.84rem; color:rgba(255,255,255,.5); text-decoration:none; margin-bottom:9px; line-height:1.6; transition:color .2s; }
+    .footer-col a:hover { color:var(--verde-light); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; color:rgba(255,255,255,.3); flex-wrap:wrap; gap:10px; }
+    .footer-bottom a { color:rgba(255,255,255,.35); text-decoration:none; }
+    .footer-bottom a:hover { color:var(--verde-light); }
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left  { opacity:0; transform:translateX(-32px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal-left.visible  { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(32px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal-right.visible { opacity:1; transform:translateX(0); }
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; }
+      .hero-right { min-height:400px; }
+      .sin-seguro-inner { grid-template-columns:1fr; }
+      .galeria-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .galeria-grid .gal-item:first-child { grid-row:span 1; }
+      .footer-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; flex-direction:column; position:absolute; top:74px; left:0; right:0; background:#fff; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.1); }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div>
+    <div class="logo-info"><span class="logo-nombre">CEAPS</span><span class="logo-sub">Lomas de Tecámac</span></div>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="folletos.html">Folletos</a></li>
+    <li><a href="contactanos.html">Contáctanos</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-left-content">
+      <div class="hero-chip"><span class="chip-dot"></span> Atención 24 hrs · 365 días</div>
+      <h1 class="hero-titulo">Salud para <em>toda</em><br>la comunidad</h1>
+      <p class="hero-desc">Centro Especializado de Atención Primaria a la Salud. Brindamos servicios médicos de calidad con calidez humana, los 365 días del año, con o sin seguro médico.</p>
+      
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-frame">
+      <img src="img,jpn/FACHADA.jpg" alt="CEAPS Lomas de Tecámac" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="img-placeholder" style="display:none;">
+        <svg fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="42" height="42" rx="6"/><circle cx="24" cy="20" r="8"/><path d="M6 45c0-10 36-10 36 0"/></svg>
+        <p>📷 Coloca aquí la<br>foto del lugar</p>
+      </div>
+    </div>
+    <div class="float-card fc-horario">
+      <div class="float-card-icon">🕐</div>
+      <div class="float-card-txt"><strong>Abierto 24/7</strong><span>365 días del año</span></div>
+    </div>
+    <div class="float-card fc-seguro">
+      <div class="float-card-icon">💚</div>
+      <div class="float-card-txt"><strong>Sin seguro</strong><span>¡Bienvenido!</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="servicios-section">
+  <div class="reveal">
+    <p class="sec-etiqueta">Servicios y Horarios</p>
+    <h2 class="sec-titulo">Atención <em>integral</em> para tu familia</h2>
+    <p class="sec-desc">Consulta los horarios de cada especialidad disponibles en el CEAPS.</p>
+  </div>
+  <table class="tabla-horarios reveal">
+    <thead>
+      <tr><th>Especialidad</th><th>Horario</th><th>Disponibilidad</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>⚕️ Consulta General</td><td>Las 24 horas del día</td><td><span class="badge-tabla badge-24">24/7 · 365 días</span></td></tr>
+      <tr><td>🧠 Psicología</td><td>Lunes a Viernes · 9:00 – 14:00</td><td><span class="badge-tabla badge-lv">Lun – Vie</span></td></tr>
+      <tr><td>🦷 Odontología</td><td>Lunes a Viernes · 9:00 – 14:00</td><td><span class="badge-tabla badge-lv">Lun – Vie</span></td></tr>
+      <tr><td>👩‍⚕️ Ginecología</td><td>Lunes a Viernes · 9:00 – 14:00</td><td><span class="badge-tabla badge-lv">Lun – Vie</span></td></tr>
+      <tr><td>🤱 Maternidad</td><td>Lunes a Viernes · 7:00 – 15:00</td><td><span class="badge-tabla badge-lv">Lun – Vie</span></td></tr>
+      <tr><td>🔬 Laboratorio</td><td>Lunes a Viernes · 12:00 – 13:00</td><td><span class="badge-tabla badge-esp">Hora especial</span></td></tr>
+      <tr><td>💉 Vacunación</td><td>Según campaña vigente</td><td><span class="badge-tabla badge-esp">Ver avisos</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="galeria" class="galeria-section">
+  <div class="reveal">
+    <p class="sec-etiqueta">Nuestras Instalaciones</p>
+    <h2 class="sec-titulo">Conoce el <em>CEAPS</em></h2>
+    <p class="sec-desc">Un espacio diseñado para tu bienestar y el de tu familia.</p>
+  </div>
+  <div class="galeria-grid reveal">
+    <div class="gal-item">
+      <img src="img,jpn/DDD.jpg" alt="Fachada CEAPS" onerror="this.style.display='none'"/>
+      <div class="gal-placeholder"><svg fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="28" height="28" rx="4"/><circle cx="16" cy="13" r="5"/><path d="M4 30c0-7 24-7 24 0"/></svg><p>Foto 1 — Fachada</p></div>
+      <div class="gal-overlay"><span>Fachada del CEAPS</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="img,jpn/SALA.jpg" alt="Sala de espera" onerror="this.style.display='none'"/>
+      <div class="gal-placeholder"><svg fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="28" height="28" rx="4"/></svg><p>Foto 2 — Sala de espera</p></div>
+      <div class="gal-overlay"><span>Sala de espera</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="img,jpn/areaconss.jpg" alt="Consultorio" onerror="this.style.display='none'"/>
+      <div class="gal-placeholder"><svg fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="28" height="28" rx="4"/></svg><p>Foto 3 — Consultorio</p></div>
+      <div class="gal-overlay"><span>Consultorio médico</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="img,jpn/lab.jpg" alt="Laboratorio" onerror="this.style.display='none'"/>
+      <div class="gal-placeholder"><svg fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="28" height="28" rx="4"/></svg><p>Foto 4 — Laboratorio</p></div>
+      <div class="gal-overlay"><span>Laboratorio clínico</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="img,jpn/AREAVAC.jpg" alt="Área de vacunación" onerror="this.style.display='none'"/>
+      <div class="gal-placeholder"><svg fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="28" height="28" rx="4"/></svg><p>Foto 5 — Vacunación</p></div>
+      <div class="gal-overlay"><span>Área de vacunación</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sin-seguro-section">
+  <div class="sin-seguro-inner">
+    <div class="sin-seguro-texto reveal-left">
+      <p class="sec-etiqueta">Acceso para todos</p>
+      <h2>¿No tienes seguro<br><em>médico?</em></h2>
+      <p>En el CEAPS Lomas de Tecámac la salud no tiene barreras. Atendemos a toda la comunidad sin importar si cuentas o no con seguro médico.</p>
+      <div class="beneficios-lista">
+        <div class="beneficio-item"><span class="beneficio-icon">✅</span> Sin seguro médico requerido</div>
+        <div class="beneficio-item"><span class="beneficio-icon">💚</span> Tarifas accesibles para todos</div>
+        <div class="beneficio-item"><span class="beneficio-icon">⚡</span> Atención inmediata disponible</div>
+        <div class="beneficio-item"><span class="beneficio-icon">👨‍⚕️</span> Personal médico calificado</div>
+      </div>
+      <a href="contactanos.html" class="btn-contacto">Contáctanos ahora →</a>
+    </div>
+    <div class="sin-seguro-img reveal-right">
+      <img src="img,jpn/WWW.jpg" alt="Atención para todos en el CEAPS" onerror="this.style.display='none'"/>
+      <div class="img-float">
+        <div class="img-float-icon">🏥</div>
+        <div class="img-float-txt"><strong>Abierto siempre</strong><span>24 hrs · 365 días</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noticias-section">
+  <div class="reveal" style="text-align:center;">
+    <p class="sec-etiqueta">Avisos Importantes</p>
+    <h2 class="sec-titulo">Mantente <em>informado</em></h2>
+  </div>
+  <div class="noticias-grid">
+    <div class="noticia-card reveal">
+      <div class="noticia-top-bar"></div>
+      <div class="noticia-body">
+        <span class="noticia-tag tag-vac">💉 Vacunación</span>
+        <h3>Campaña de Vacunación Infantil</h3>
+        <p>Protege a los más pequeños. Contamos con esquema completo de vacunación para niños sin costo.</p>
+      </div>
+    </div>
+    <div class="noticia-card reveal">
+      <div class="noticia-top-bar"></div>
+      <div class="noticia-body">
+        <span class="noticia-tag tag-vac">💉 Vacunación</span>
+        <h3>Vacunas para Adultos Mayores</h3>
+        <p>La salud no tiene edad. Servicio gratuito de inmunización para adultos y adultos mayores.</p>
+      </div>
+    </div>
+    <div class="noticia-card reveal">
+      <div class="noticia-top-bar amarillo"></div>
+      <div class="noticia-body">
+        <span class="noticia-tag tag-aviso">⚠️ Aviso</span>
+        <h3>Horarios de Especialidades</h3>
+        <p>Los horarios de nuestras especialidades pueden variar. Consulta la sección de <a href="servicios.html" style="color:var(--verde);font-weight:600;">Servicios</a> para ver los horarios vigentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-marca">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div>
+          <div class="logo-info"><span class="logo-nombre" style="color:var(--verde-light);">CEAPS</span><span class="logo-sub" style="color:rgba(255,255,255,.35);">Lomas de Tecámac</span></div>
+        </a>
+        <p>Centro Especializado de Atención Primaria a la Salud. Comprometidos con el bienestar de nuestra comunidad los 365 días del año.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📞 <a href="tel:+525591319932">+52 55 9131 9932</a></p>
+        <p>💬 <a href="https://wa.me/525514061401">+52 55 1406 1401</a></p>
+        <p>✉️ <a href="mailto:ceapslomasdetecamac@gmail.com">ceapslomasdetecamac@gmail.com</a></p>
+        <p>📍 Vicente Suárez esq. Geranios s/n,<br>&nbsp;&nbsp;&nbsp;&nbsp;Lomas de Tecámac, 55765, Méx.</p>
+      </div>
+    </div>
+    <hr class="footer-divide"/>
+    <div class="footer-bottom">
+      <span>© 2026 CEAPS Lomas de Tecámac. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px;"><a href="#">Aviso de privacidad</a><a href="#">Términos y condiciones</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  const observador = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(r => observador.observe(r));
+</script>
+</body>
+</html>

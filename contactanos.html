@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contáctanos – CEAPS Lomas de Tecámac</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--verde:#0d9488;--verde-dark:#0f766e;--verde-deep:#065f46;--verde-light:#99f6e4;--verde-pale:#d1fae5;--crema:#fafdf9;--crema-dark:#f0fdf4;--blanco:#ffffff;--oscuro:#0a1f1a;--gris:#4b6358;--gris-light:#94a3b8;--grad-principal:linear-gradient(135deg,#0d9488 0%,#059669 50%,#0284c7 100%);--sombra:0 4px 24px rgba(13,148,136,.15);--sombra-hover:0 12px 40px rgba(13,148,136,.3);}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+    body{font-family:'Outfit',sans-serif;background:var(--crema);color:var(--oscuro);overflow-x:hidden;line-height:1.6;}
+
+    /* NAV */
+    nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:2px solid var(--verde-pale);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:74px;box-shadow:0 2px 20px rgba(13,148,136,.1);}
+    .nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+    .logo-sello{width:48px;height:48px;border-radius:12px;background:var(--grad-principal);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(13,148,136,.4);border:2px solid rgba(255,255,255,.3);position:relative;overflow:hidden;}
+    .logo-sello::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.05) 4px,rgba(255,255,255,.05) 8px);}
+    .logo-sello-text{font-family:'Fraunces',serif;color:#fff;font-size:15px;font-weight:900;line-height:1;position:relative;z-index:1;}
+    .logo-sello-sub{font-family:'Outfit',sans-serif;color:rgba(255,255,255,.8);font-size:7px;font-weight:500;letter-spacing:1px;position:relative;z-index:1;}
+    .logo-info{display:flex;flex-direction:column;}
+    .logo-nombre{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--verde-dark);font-weight:700;line-height:1.1;}
+    .logo-sub-txt{font-size:.68rem;color:var(--gris);font-weight:400;letter-spacing:.3px;}
+    .nav-links{display:flex;gap:4px;list-style:none;}
+    .nav-links a{text-decoration:none;color:var(--gris);font-size:.87rem;font-weight:500;padding:8px 18px;border-radius:8px;transition:all .25s;}
+    .nav-links a:hover{color:var(--verde-dark);background:var(--verde-pale);}
+    .nav-links a.active{color:#fff;background:var(--verde);box-shadow:0 3px 10px rgba(13,148,136,.3);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+    .hamburger span{width:22px;height:2px;background:var(--verde);border-radius:2px;}
+
+    /* HÉROE */
+    .page-hero{padding-top:74px;min-height:360px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+    .ph-izq{background:var(--oscuro);padding:70px 6% 70px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+    .ph-izq::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(13,148,136,.25),transparent 60%);}
+    .ph-izq::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px;}
+    .ph-content{position:relative;z-index:2;}
+    .breadcrumb{font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:18px;}
+    .breadcrumb a{color:var(--verde-light);text-decoration:none;}
+    .ph-izq h1{font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.1;}
+    .ph-izq h1 em{font-style:italic;color:var(--verde-light);}
+    .ph-izq p{color:rgba(255,255,255,.55);font-size:.97rem;max-width:460px;margin-top:14px;line-height:1.8;}
+    .ph-anclas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+    .ph-ancla{display:inline-block;padding:8px 18px;border-radius:8px;font-size:.82rem;font-weight:600;text-decoration:none;background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15);transition:all .25s;}
+    .ph-ancla:hover{background:rgba(13,148,136,.3);color:#fff;border-color:var(--verde);}
+
+    /* Lado derecho héroe: datos institucionales en lugar de contactos rápidos */
+    .ph-der{background:var(--crema-dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .ph-der::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(13,148,136,.12),transparent 60%);}
+    .ph-datos{display:flex;flex-direction:column;gap:14px;padding:40px;width:100%;max-width:400px;position:relative;z-index:1;}
+    .ph-dato-card{
+      display:flex;align-items:flex-start;gap:14px;
+      background:#fff;border-radius:14px;padding:16px 20px;
+      border:2px solid var(--verde-pale);box-shadow:var(--sombra);
+      border-left:4px solid var(--verde);
+      transition:transform .25s,box-shadow .25s;
+    }
+    .ph-dato-card:hover{transform:translateX(5px);box-shadow:var(--sombra-hover);}
+    .ph-dato-icon{width:38px;height:38px;border-radius:10px;background:var(--grad-principal);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+    .ph-dato-txt strong{display:block;font-size:.88rem;color:var(--oscuro);margin-bottom:2px;}
+    .ph-dato-txt span{font-size:.8rem;color:var(--gris);line-height:1.5;}
+
+    /* HELPERS */
+    .sec-etiqueta{font-size:.78rem;color:var(--verde);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;}
+    .sec-titulo{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3vw,2.6rem);margin-bottom:14px;line-height:1.15;}
+    .sec-titulo em{color:var(--verde);font-style:italic;}
+
+    /* SECCIÓN PRINCIPAL: FAQ INTERACTIVO + INFO */
+    #faq{scroll-margin-top:80px;}
+    .contacto-section{padding:80px 5%;max-width:1300px;margin:0 auto;}
+    .contacto-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start;}
+
+    /* Panel FAQ */
+    .faq-panel{
+      background:#fff;border-radius:24px;padding:44px;
+      border:2px solid var(--verde-pale);
+      box-shadow:var(--sombra-hover);
+      border-top:4px solid var(--verde);
+    }
+    .faq-panel h3{font-family:'Fraunces',serif;font-size:1.5rem;margin-bottom:8px;}
+    .faq-panel h3 em{color:var(--verde);font-style:italic;}
+    .faq-panel > .faq-intro{font-size:.9rem;color:var(--gris);margin-bottom:28px;line-height:1.7;}
+
+    /* Pantallas del flujo FAQ */
+    .faq-pantalla{display:none;}
+    .faq-pantalla.activa{display:block;}
+
+    /* Pregunta actual */
+    .faq-pregunta-num{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.78rem;font-weight:700;color:var(--verde);
+      letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;
+    }
+    .faq-pregunta-num span{
+      width:24px;height:24px;border-radius:50%;
+      background:var(--verde);color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-size:.75rem;font-weight:800;
+    }
+    .faq-pregunta-txt{
+      font-family:'Fraunces',serif;font-size:1.25rem;
+      color:var(--oscuro);margin-bottom:22px;line-height:1.3;
+    }
+
+    /* Opciones de respuesta como botones */
+    .faq-opciones{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+    .faq-opcion{
+      display:flex;align-items:center;gap:12px;
+      padding:13px 18px;border-radius:12px;
+      background:var(--crema-dark);
+      border:2px solid rgba(13,148,136,.15);
+      cursor:pointer;font-family:'Outfit',sans-serif;
+      font-size:.9rem;color:var(--oscuro);font-weight:500;
+      text-align:left;transition:all .2s;
+    }
+    .faq-opcion:hover{background:var(--verde-pale);border-color:var(--verde);transform:translateX(4px);}
+    .faq-opcion.seleccionada{background:var(--verde);color:#fff;border-color:var(--verde);}
+    .faq-opcion-emoji{font-size:1.1rem;flex-shrink:0;}
+
+    /* Respuesta automática */
+    .faq-respuesta{
+      display:none;
+      background:linear-gradient(135deg,var(--verde-pale),#e0f2fe);
+      border-radius:14px;padding:18px 20px;
+      border-left:4px solid var(--verde);
+      margin-bottom:22px;
+    }
+    .faq-respuesta.visible{display:block;}
+    .faq-respuesta-label{font-size:.72rem;font-weight:700;color:var(--verde);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+    .faq-respuesta-txt{font-size:.92rem;color:var(--oscuro);line-height:1.7;}
+
+    /* Navegación entre preguntas */
+    .faq-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+    .faq-btn-sig{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:11px 22px;border-radius:10px;
+      background:var(--verde);color:#fff;
+      font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;
+      border:none;cursor:pointer;
+      box-shadow:0 4px 14px rgba(13,148,136,.3);
+      transition:all .25s;
+    }
+    .faq-btn-sig:hover{background:var(--verde-dark);transform:translateY(-2px);}
+    .faq-btn-sig:disabled{background:var(--gris-light);box-shadow:none;cursor:not-allowed;transform:none;}
+    .faq-btn-ant{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:11px 22px;border-radius:10px;
+      background:transparent;color:var(--verde);
+      font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:700;
+      border:2px solid var(--verde);cursor:pointer;
+      transition:all .25s;
+    }
+    .faq-btn-ant:hover{background:var(--verde-pale);}
+
+    /* Progreso */
+    .faq-progreso{display:flex;gap:6px;margin-bottom:28px;}
+    .faq-prog-dot{
+      height:4px;border-radius:3px;flex:1;
+      background:rgba(13,148,136,.18);
+      transition:background .3s;
+    }
+    .faq-prog-dot.activo{background:var(--verde);}
+    .faq-prog-dot.hecho{background:var(--verde-dark);}
+
+    /* Pantalla final de resumen */
+    .faq-resumen{
+      background:var(--crema-dark);border-radius:16px;padding:24px;
+      border:2px solid var(--verde-pale);margin-bottom:20px;
+    }
+    .faq-resumen h4{font-family:'Fraunces',serif;font-size:1.1rem;margin-bottom:14px;color:var(--verde-dark);}
+    .faq-resumen-item{
+      display:flex;gap:10px;
+      padding:10px 0;
+      border-bottom:1px solid rgba(13,148,136,.1);
+      font-size:.88rem;
+    }
+    .faq-resumen-item:last-child{border-bottom:none;}
+    .faq-resumen-q{color:var(--gris);min-width:140px;font-weight:600;}
+    .faq-resumen-a{color:var(--oscuro);}
+    .faq-reiniciar{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 22px;border-radius:9px;
+      background:transparent;color:var(--verde);
+      font-family:'Outfit',sans-serif;font-size:.87rem;font-weight:600;
+      border:2px solid var(--verde);cursor:pointer;
+      transition:all .25s;margin-top:10px;
+    }
+    .faq-reiniciar:hover{background:var(--verde-pale);}
+
+    /* Panel de información */
+    .info-panel{display:flex;flex-direction:column;gap:16px;}
+    .info-card{background:#fff;border-radius:16px;padding:20px 24px;border:2px solid var(--verde-pale);box-shadow:var(--sombra);display:flex;align-items:center;gap:16px;border-left:4px solid var(--verde);transition:transform .25s,box-shadow .25s;}
+    .info-card:hover{transform:translateX(5px);box-shadow:var(--sombra-hover);}
+    .info-card-icon{width:44px;height:44px;border-radius:12px;background:var(--grad-principal);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .info-card-txt strong{display:block;font-size:.88rem;color:var(--oscuro);margin-bottom:2px;}
+    .info-card-txt a,.info-card-txt span{font-size:.85rem;color:var(--gris);text-decoration:none;line-height:1.6;display:block;}
+    .info-card-txt a:hover{color:var(--verde);}
+    .tabla-horarios-info{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:2px solid var(--verde-pale);box-shadow:var(--sombra);margin-top:4px;}
+    .tabla-horarios-info thead tr{background:var(--verde);}
+    .tabla-horarios-info thead th{padding:12px 16px;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;text-align:left;}
+    .tabla-horarios-info tbody tr:nth-child(even){background:#f8fffe;}
+    .tabla-horarios-info tbody tr:hover{background:var(--verde-pale);}
+    .tabla-horarios-info td{padding:10px 16px;font-size:.84rem;color:var(--oscuro);border-bottom:1px solid rgba(13,148,136,.08);}
+    .tabla-horarios-info td:first-child{border-left:3px solid var(--verde);font-weight:600;}
+
+    /* MAPA */
+    #mapa{scroll-margin-top:80px;}
+    .mapa-section{padding:0 5% 80px;max-width:1300px;margin:0 auto;}
+    .mapa-section h3{font-family:'Fraunces',serif;font-size:1.5rem;margin-bottom:6px;}
+    .mapa-section h3 em{color:var(--verde);font-style:italic;}
+    .mapa-section > p{color:var(--gris);font-size:.9rem;margin-bottom:24px;}
+    .mapa-wrap{border-radius:20px;overflow:hidden;border:3px solid var(--verde-pale);box-shadow:var(--sombra-hover);}
+    .mapa-wrap iframe{width:100%;height:460px;display:block;border:none;}
+    .mapa-referencia{
+      margin-top:14px;padding:16px 20px;
+      background:var(--crema-dark);border-radius:12px;
+      border-left:4px solid var(--verde);
+      font-size:.88rem;color:var(--gris);line-height:1.8;
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .mapa-referencia-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+
+    /* CTA */
+    .cta-section{background:var(--oscuro);padding:80px 5%;position:relative;overflow:hidden;}
+    .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(13,148,136,.2),transparent 60%);}
+    .cta-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+    .cta-inner h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3vw,2.4rem);color:#fff;margin-bottom:14px;}
+    .cta-inner h2 em{font-style:italic;color:var(--verde-light);}
+    .cta-inner p{color:rgba(255,255,255,.55);font-size:.97rem;line-height:1.8;margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto;}
+    .btn-cta-verde{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;background:var(--verde);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;box-shadow:0 6px 20px rgba(13,148,136,.4);transition:all .3s;}
+    .btn-cta-verde:hover{background:var(--verde-dark);transform:translateY(-3px);}
+    .btn-cta-borde{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;background:transparent;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.25);transition:all .3s;}
+    .btn-cta-borde:hover{background:rgba(255,255,255,.1);}
+
+    /* FOOTER */
+    footer{background:var(--oscuro);color:rgba(255,255,255,.65);padding:60px 5% 32px;position:relative;overflow:hidden;}
+    footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-principal);}
+    .footer-inner{max-width:1300px;margin:0 auto;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;margin-bottom:40px;}
+    .footer-marca p{font-size:.85rem;line-height:1.9;color:rgba(255,255,255,.45);margin-top:16px;max-width:380px;}
+    hr.footer-divide{border:none;border-top:1px solid rgba(255,255,255,.08);margin:0 0 24px;}
+    .footer-col h4{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:16px;}
+    .footer-col p,.footer-col a{display:block;font-size:.84rem;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:9px;line-height:1.6;transition:color .2s;}
+    .footer-col a:hover{color:var(--verde-light);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:10px;}
+    .footer-bottom a{color:rgba(255,255,255,.35);text-decoration:none;}
+    .footer-bottom a:hover{color:var(--verde-light);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s,transform .7s;}
+    .reveal-left.visible{opacity:1;transform:translateX(0);}
+    .reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s,transform .7s;}
+    .reveal-right.visible{opacity:1;transform:translateX(0);}
+
+    @media(max-width:900px){
+      .page-hero,.contacto-grid{grid-template-columns:1fr;}
+      .ph-der{min-height:260px;}
+      .footer-grid{grid-template-columns:1fr;}
+      .nav-links{display:none;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.1);}
+      .nav-links.open{display:flex;}
+      .hamburger{display:flex;}
+      .faq-resumen-item{flex-direction:column;gap:4px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div>
+    <div class="logo-info"><span class="logo-nombre">CEAPS</span><span class="logo-sub-txt">Lomas de Tecámac</span></div>
+  </a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="folletos.html">Folletos</a></li>
+    <li><a href="contactanos.html" class="active">Contáctanos</a></li>
+  </ul>
+</nav>
+
+<!-- HÉROE: texto izquierda + datos institucionales derecha -->
+<section class="page-hero">
+  <div class="ph-izq">
+    <div class="ph-content">
+      <p class="breadcrumb"><a href="index.html">Inicio</a> / Contáctanos</p>
+      <h1>Resuelve tus<br><em>dudas</em> aquí</h1>
+      <p>Consulta las preguntas frecuentes sobre nuestros servicios, horarios y cómo acceder a la atención del CEAPS Lomas de Tecámac.</p>
+      <div class="ph-anclas">
+        <a href="#faq" class="ph-ancla">❓ Preguntas frecuentes</a>
+        <a href="#mapa" class="ph-ancla">📍 Ver ubicación</a>
+        <a href="servicios.html" class="ph-ancla">⚕️ Ver servicios</a>
+      </div>
+    </div>
+  </div>
+  <!-- Lado derecho: datos clave del centro (diferente a lo que aparece en el resto de la página) -->
+  <div class="ph-der">
+    <div class="ph-datos">
+      <div class="ph-dato-card">
+        <div class="ph-dato-icon">🏛️</div>
+        <div class="ph-dato-txt">
+          <strong>Institución</strong>
+          <span>Instituto de Salud del Estado de México (ISEM)</span>
+        </div>
+      </div>
+      <div class="ph-dato-card">
+        <div class="ph-dato-icon">📋</div>
+        <div class="ph-dato-txt">
+          <strong>Clave de unidad</strong>
+          <span>MCSSA014084 · Jurisdicción Zumpango</span>
+        </div>
+      </div>
+      <div class="ph-dato-card">
+        <div class="ph-dato-icon">🗓️</div>
+        <div class="ph-dato-txt">
+          <strong>En operación desde</strong>
+          <span>Diciembre 2014 · Servicio ininterrumpido</span>
+        </div>
+      </div>
+      <div class="ph-dato-card">
+        <div class="ph-dato-icon">📍</div>
+        <div class="ph-dato-txt">
+          <strong>Referencia de ubicación</strong>
+          <span>A un lado de la Casa del Adulto Mayor Municipal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ INTERACTIVO + PANEL DE INFORMACIÓN -->
+<section id="faq" class="contacto-section">
+  <div class="reveal" style="margin-bottom:40px;">
+    <p class="sec-etiqueta">Dudas Frecuentes</p>
+    <h2 class="sec-titulo">Cuestionario de <em>orientación</em></h2>
+    <p style="color:var(--gris);font-size:.97rem;max-width:560px;">Selecciona una opción en cada pregunta y recibe información automática sobre el CEAPS.</p>
+  </div>
+
+  <div class="contacto-grid">
+
+    <!-- FAQ PANEL -->
+    <div class="faq-panel reveal-left">
+      <h3>❓ Resuelve tus <em>dudas</em></h3>
+      <p class="faq-intro">Elige la opción que mejor describe tu consulta y obtén una respuesta inmediata.</p>
+
+      <!-- Barra de progreso -->
+      <div class="faq-progreso" id="faqProgreso">
+        <div class="faq-prog-dot activo" id="prog0"></div>
+        <div class="faq-prog-dot" id="prog1"></div>
+        <div class="faq-prog-dot" id="prog2"></div>
+        <div class="faq-prog-dot" id="prog3"></div>
+        <div class="faq-prog-dot" id="prog4"></div>
+      </div>
+
+      <!-- PREGUNTA 1: ¿Qué servicio necesitas? -->
+      <div class="faq-pantalla activa" id="p0">
+        <div class="faq-pregunta-num"><span>1</span> Pregunta 1 de 4</div>
+        <p class="faq-pregunta-txt">1️⃣ ¿Qué servicio necesitas?</p>
+        <div class="faq-opciones">
+          <button class="faq-opcion" onclick="elegir(0, this, 'Consulta general')"><span class="faq-opcion-emoji">⚕️</span> Consulta general</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Psicología')"><span class="faq-opcion-emoji">🧠</span> Psicología</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Odontología')"><span class="faq-opcion-emoji">🦷</span> Odontología</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Ginecología')"><span class="faq-opcion-emoji">👩‍⚕️</span> Ginecología</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Laboratorio')"><span class="faq-opcion-emoji">🔬</span> Laboratorio</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Vacunas')"><span class="faq-opcion-emoji">💉</span> Vacunas</button>
+          <button class="faq-opcion" onclick="elegir(0, this, 'Maternidad')"><span class="faq-opcion-emoji">🤱</span> Maternidad</button>
+        </div>
+        <div class="faq-respuesta" id="resp0">
+          <div class="faq-respuesta-label">ℹ️ Información sobre este servicio</div>
+          <div class="faq-respuesta-txt" id="respTxt0"></div>
+        </div>
+        <div class="faq-nav">
+          <button class="faq-btn-sig" id="sig0" onclick="avanzar(1)" disabled>Siguiente pregunta →</button>
+        </div>
+      </div>
+
+      <!-- PREGUNTA 2: ¿Cómo agendar cita? -->
+      <div class="faq-pantalla" id="p1">
+        <div class="faq-pregunta-num"><span>2</span> Pregunta 2 de 4</div>
+        <p class="faq-pregunta-txt">2️⃣ ¿Cómo puedo agendar una cita?</p>
+        <div class="faq-opciones">
+          <button class="faq-opcion" onclick="elegir(1, this, 'Acudir al centro de salud')"><span class="faq-opcion-emoji">🏥</span> Ir directamente al centro de salud</button>
+        </div>
+        <div class="faq-respuesta" id="resp1">
+          <div class="faq-respuesta-label">ℹ️ Cómo agendar tu cita</div>
+          <div class="faq-respuesta-txt" id="respTxt1"></div>
+        </div>
+        <div class="faq-nav">
+          <button class="faq-btn-ant" onclick="retroceder(0)">← Anterior</button>
+          <button class="faq-btn-sig" id="sig1" onclick="avanzar(2)" disabled>Siguiente pregunta →</button>
+        </div>
+      </div>
+
+      <!-- PREGUNTA 3: ¿Cuál es el horario? -->
+      <div class="faq-pantalla" id="p2">
+        <div class="faq-pregunta-num"><span>3</span> Pregunta 3 de 4</div>
+        <p class="faq-pregunta-txt">3️⃣ ¿Cuál es el horario de atención?</p>
+        <div class="faq-opciones">
+          <button class="faq-opcion" onclick="elegir(2, this, 'Consulta general')"><span class="faq-opcion-emoji">⚕️</span> Consulta general</button>
+          <button class="faq-opcion" onclick="elegir(2, this, 'Especialidades')"><span class="faq-opcion-emoji">👨‍⚕️</span> Especialidades (Psicología, Odontología, Ginecología, Maternidad)</button>
+          <button class="faq-opcion" onclick="elegir(2, this, 'Laboratorio')"><span class="faq-opcion-emoji">🔬</span> Laboratorio clínico</button>
+        </div>
+        <div class="faq-respuesta" id="resp2">
+          <div class="faq-respuesta-label">🕐 Horario de atención</div>
+          <div class="faq-respuesta-txt" id="respTxt2"></div>
+        </div>
+        <div class="faq-nav">
+          <button class="faq-btn-ant" onclick="retroceder(1)">← Anterior</button>
+          <button class="faq-btn-sig" id="sig2" onclick="avanzar(3)" disabled>Siguiente pregunta →</button>
+        </div>
+      </div>
+
+      <!-- PREGUNTA 4: ¿Qué documentos necesito? -->
+      <div class="faq-pantalla" id="p3">
+        <div class="faq-pregunta-num"><span>4</span> Pregunta 4 de 4</div>
+        <p class="faq-pregunta-txt">4️⃣ ¿Qué documentos debo llevar?</p>
+        <div class="faq-opciones">
+          <button class="faq-opcion" onclick="elegir(3, this, 'Identificación oficial')"><span class="faq-opcion-emoji">🪪</span> Identificación oficial (INE, pasaporte)</button>
+          <button class="faq-opcion" onclick="elegir(3, this, 'CURP')"><span class="faq-opcion-emoji">📄</span> CURP</button>
+          <button class="faq-opcion" onclick="elegir(3, this, 'Comprobante de domicilio')"><span class="faq-opcion-emoji">🏠</span> Comprobante de domicilio</button>
+          <button class="faq-opcion" onclick="elegir(3, this, 'Constancia de no derechohabiencia')"><span class="faq-opcion-emoji">📋</span> Constancia de no derechohabiencia</button>
+        </div>
+        <div class="faq-respuesta" id="resp3">
+          <div class="faq-respuesta-label">📎 Para qué sirve este documento</div>
+          <div class="faq-respuesta-txt" id="respTxt3"></div>
+        </div>
+        <div class="faq-nav">
+          <button class="faq-btn-ant" onclick="retroceder(2)">← Anterior</button>
+          <button class="faq-btn-sig" id="sig3" onclick="avanzar(4)" disabled>Ver mi resumen →</button>
+        </div>
+      </div>
+
+      <!-- PANTALLA FINAL: Resumen -->
+      <div class="faq-pantalla" id="p4">
+        <div class="faq-pregunta-num" style="color:var(--verde-dark);">✅ Consulta completada</div>
+        <p class="faq-pregunta-txt" style="font-size:1.1rem;">Resumen de tu orientación</p>
+        <div class="faq-resumen">
+          <h4>📋 Tus respuestas</h4>
+          <div class="faq-resumen-item"><span class="faq-resumen-q">🏥 Servicio:</span><span class="faq-resumen-a" id="res0">—</span></div>
+          <div class="faq-resumen-item"><span class="faq-resumen-q">📅 Cita:</span><span class="faq-resumen-a" id="res1">—</span></div>
+          <div class="faq-resumen-item"><span class="faq-resumen-q">🕐 Horario:</span><span class="faq-resumen-a" id="res2">—</span></div>
+          <div class="faq-resumen-item"><span class="faq-resumen-q">📎 Documento:</span><span class="faq-resumen-a" id="res3">—</span></div>
+        </div>
+        <p style="font-size:.9rem;color:var(--gris);line-height:1.8;margin-bottom:16px;">
+          Para cualquier duda adicional puedes comunicarte con el CEAPS por teléfono o WhatsApp, o acudir directamente a nuestras instalaciones.
+        </p>
+        <button class="faq-reiniciar" onclick="reiniciarFaq()">↺ Hacer otra consulta</button>
+      </div>
+    </div>
+
+    <!-- PANEL DE INFORMACIÓN -->
+    <div class="info-panel reveal-right">
+      <div class="info-card">
+        <div class="info-card-icon">📞</div>
+        <div class="info-card-txt"><strong>Teléfono principal</strong><a href="tel:+525591319932">+52 55 9131 9932</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">💬</div>
+        <div class="info-card-txt"><strong>WhatsApp</strong><a href="https://wa.me/525514061401" target="_blank">+52 55 1406 1401</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">✉️</div>
+        <div class="info-card-txt"><strong>Correo electrónico</strong><a href="mailto:ceapslomasdetecamac@gmail.com">ceapslomasdetecamac@gmail.com</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-txt">
+          <strong>Dirección</strong>
+          <span>Vicente Suárez esq. Geranios s/n<br>Lomas de Tecámac, 55765<br>Fracc. Soc. Progresivo Santo Tomás Chiconautla, México</span>
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <p style="font-size:.82rem;font-weight:700;color:var(--verde);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Horarios de atención</p>
+        <table class="tabla-horarios-info">
+          <thead><tr><th>Servicio</th><th>Horario</th></tr></thead>
+          <tbody>
+            <tr><td>⚕️ Consulta General</td><td>24 hrs · 365 días</td></tr>
+            <tr><td>🧠 Psicología</td><td>Lun–Vie 9–14h</td></tr>
+            <tr><td>🦷 Odontología</td><td>Lun–Vie 9–14h</td></tr>
+            <tr><td>👩‍⚕️ Ginecología</td><td>Lun–Vie 9–14h</td></tr>
+            <tr><td>🤱 Maternidad</td><td>Lun–Vie 7–15h</td></tr>
+            <tr><td>🔬 Laboratorio</td><td>Lun–Vie 12–13h</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAPA CON UBICACIÓN EXACTA -->
+<section id="mapa" class="mapa-section">
+  <div class="reveal">
+    <h3>Nuestra <em>ubicación</em> exacta</h3>
+    <p>Vicente Suárez esq. Geranios s/n, Colonia Lomas de Tecámac, 55765, Estado de México. A un lado de la Casa del Adulto Mayor Municipal.</p>
+  </div>
+  <div class="mapa-wrap reveal">
+    <!-- Coordenadas exactas verificadas: 19.656831, -98.993496 · CID: 16455699579459419830 -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3758.3!2d-98.99549!3d19.65683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e595b6e99fe1%3A0xe45e63d4dc3bb6b6!2sIMSS%20Bienestar%20-%20Centro%20Especializado%20de%20Atenci%C3%B3n%20Primaria%20a%20la%20Salud%20Lomas%20Tec%C3%A1mac!5e0!3m2!1ses-419!2smx!4v1741000000001!5m2!1ses-419!2smx"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Ubicación CEAPS Lomas de Tecámac">
+    </iframe>
+  </div>
+  <div class="mapa-referencia reveal">
+    <div class="mapa-referencia-icon">📍</div>
+    <div>
+      <strong style="color:var(--oscuro);display:block;margin-bottom:4px;">CEAPS Lomas de Tecámac — Cómo llegar</strong>
+      Calle Vicente Suárez esquina con Geranios s/n, Fraccionamiento Social Progresivo Santo Tomás Chiconautla, Colonia Lomas de Tecámac, C.P. 55765, Tecámac, Estado de México.
+      <br><strong style="color:var(--verde);">Referencia:</strong> A un lado de la Casa del Adulto Mayor Municipal · Abierto las 24 hrs los 365 días del año
+      <br><br>
+      <a href="https://maps.google.com/?cid=16455699579459419830" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;color:var(--verde);font-weight:600;text-decoration:none;font-size:.85rem;">
+        🗺️ Abrir en Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <p class="sec-etiqueta" style="color:var(--verde-light);text-align:center;">¿Tienes más dudas?</p>
+    <h2>Tu salud es nuestra <em>prioridad</em></h2>
+    <p>Visítanos directamente en el centro de salud o comunícate con nosotros. Estamos disponibles para atenderte los 365 días del año.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/525514061401" target="_blank" class="btn-cta-verde">💬 Escribir por WhatsApp</a>
+      <a href="servicios.html" class="btn-cta-borde">⚕️ Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-marca">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-sello"><span class="logo-sello-text">C</span><span class="logo-sello-sub">CEAPS</span></div>
+          <div class="logo-info"><span class="logo-nombre" style="color:var(--verde-light);">CEAPS</span><span class="logo-sub-txt" style="color:rgba(255,255,255,.35);">Lomas de Tecámac</span></div>
+        </a>
+        <p>Centro Especializado de Atención Primaria a la Salud. Comprometidos con el bienestar de nuestra comunidad los 365 días del año.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>📞 <a href="tel:+525591319932">+52 55 9131 9932</a></p>
+        <p>💬 <a href="https://wa.me/525514061401">+52 55 1406 1401</a></p>
+        <p>✉️ <a href="mailto:ceapslomasdetecamac@gmail.com">ceapslomasdetecamac@gmail.com</a></p>
+        <p>📍 Vicente Suárez esq. Geranios s/n, Lomas de Tecámac, 55765, Méx.</p>
+      </div>
+    </div>
+    <hr class="footer-divide"/>
+    <div class="footer-bottom">
+      <span>© 2026 CEAPS Lomas de Tecámac. Todos los derechos reservados.</span>
+      <div style="display:flex;gap:20px;"><a href="#">Aviso de privacidad</a><a href="#">Términos y condiciones</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+  const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(r=>obs.observe(r));
+
+  // ── Datos de respuestas automáticas ─────────────────────────────────────
+  const respuestas = {
+    0: {
+      'Consulta general':   'Atención médica disponible las <strong>24 horas del día, los 365 días del año</strong>. No se requiere cita previa. Acude directamente al centro de salud.',
+      'Psicología':         'Servicio de salud mental disponible <strong>de lunes a viernes de 9:00 a 14:00 hrs</strong>. Se requiere cita previa en recepción del centro.',
+      'Odontología':        'Atención dental disponible <strong>de lunes a viernes de 9:00 a 14:00 hrs</strong>. Agenda tu cita acudiendo directamente al centro de salud.',
+      'Ginecología':        'Consulta especializada en salud femenina disponible <strong>de lunes a viernes de 9:00 a 14:00 hrs</strong>. Se requiere cita previa.',
+      'Laboratorio':        'Servicio de laboratorio clínico disponible <strong>de lunes a viernes únicamente de 12:00 a 13:00 hrs</strong>. Acude en ese horario.',
+      'Vacunas':            'Aplicación de vacunas disponible en el centro de salud según el <strong>calendario de vacunación oficial</strong>. Consulta las campañas vigentes en recepción.',
+      'Maternidad':         'Servicio de maternidad y control prenatal disponible <strong>de lunes a viernes de 7:00 a 15:00 hrs</strong>. Agenda tu cita en recepción.'
+    },
+    1: {
+      'Acudir al centro de salud': 'Para agendar una cita debes <strong>acudir directamente al centro de salud</strong> y solicitarla en recepción. Las citas se asignan en orden de llegada. Para urgencias, la consulta general está disponible las 24 horas sin necesidad de cita.'
+    },
+    2: {
+      'Consulta general':  'La consulta general está disponible las <strong>24 horas del día, los 365 días del año</strong>, incluyendo fines de semana y días festivos. No se requiere cita previa.',
+      'Especialidades':    'Las especialidades (Psicología, Odontología, Ginecología) atienden <strong>de lunes a viernes</strong>. Las citas con especialistas se pueden agendar a partir de las <strong>7:00 am</strong> en recepción. Maternidad atiende de 7:00 a 15:00 hrs.',
+      'Laboratorio':       'El laboratorio clínico atiende exclusivamente <strong>de 12:00 pm a 1:00 pm, de lunes a viernes</strong>. Es importante llegar en ese horario con tus muestras listas si aplica.'
+    },
+    3: {
+      'Identificación oficial':           'Necesaria para <strong>registrar tus datos personales</strong> en el sistema del centro de salud. Se acepta INE, pasaporte o cualquier identificación oficial vigente.',
+      'CURP':                             'La Clave Única de Registro de Población es requerida para el <strong>registro en el sistema del ISEM</strong>. Puedes obtenerla en línea en renapo.gob.mx si no la tienes.',
+      'Comprobante de domicilio':         'Necesario para <strong>verificar tu lugar de residencia</strong> y registrar tu domicilio en el expediente clínico. Puede ser recibo de luz, agua, teléfono o estado de cuenta (no mayor a 3 meses).',
+      'Constancia de no derechohabiencia': 'Documento que acredita que <strong>no cuentas con seguridad social</strong> (IMSS o ISSSTE). Permite el acceso a los servicios del centro de salud público. Se puede tramitar en el IMSS o tu empleador.'
+    }
+  };
+
+  const selecciones = {};
+  let pantallaActual = 0;
+
+  function elegir(pregunta, btn, opcion) {
+    // Marcar opción seleccionada visualmente
+    btn.closest('.faq-opciones').querySelectorAll('.faq-opcion').forEach(b => b.classList.remove('seleccionada'));
+    btn.classList.add('seleccionada');
+
+    // Guardar selección
+    selecciones[pregunta] = opcion;
+
+    // Mostrar respuesta automática
+    const respDiv  = document.getElementById('resp' + pregunta);
+    const respTxt  = document.getElementById('respTxt' + pregunta);
+    const textoResp = respuestas[pregunta][opcion] || 'Información no disponible.';
+    respTxt.innerHTML = textoResp;
+    respDiv.classList.add('visible');
+
+    // Habilitar botón siguiente
+    const sigBtn = document.getElementById('sig' + pregunta);
+    if (sigBtn) sigBtn.disabled = false;
+  }
+
+  function avanzar(siguiente) {
+    // Ocultar pantalla actual
+    document.getElementById('p' + pantallaActual).classList.remove('activa');
+    pantallaActual = siguiente;
+    document.getElementById('p' + pantallaActual).classList.add('activa');
+
+    // Si es la pantalla final, rellenar resumen
+    if (pantallaActual === 4) {
+      document.getElementById('res0').textContent = selecciones[0] || '—';
+      document.getElementById('res1').textContent = selecciones[1] || '—';
+      document.getElementById('res2').textContent = selecciones[2] || '—';
+      document.getElementById('res3').textContent = selecciones[3] || '—';
+    }
+
+    actualizarProgreso();
+    window.scrollTo({ top: document.querySelector('.faq-panel').offsetTop - 100, behavior: 'smooth' });
+  }
+
+  function retroceder(anterior) {
+    document.getElementById('p' + pantallaActual).classList.remove('activa');
+    pantallaActual = anterior;
+    document.getElementById('p' + pantallaActual).classList.add('activa');
+    actualizarProgreso();
+  }
+
+  function actualizarProgreso() {
+    for (let i = 0; i <= 4; i++) {
+      const dot = document.getElementById('prog' + i);
+      if (!dot) continue;
+      dot.classList.remove('activo', 'hecho');
+      if (i < pantallaActual)      dot.classList.add('hecho');
+      else if (i === pantallaActual) dot.classList.add('activo');
+    }
+  }
+
+  function reiniciarFaq() {
+    // Limpiar selecciones
+    Object.keys(selecciones).forEach(k => delete selecciones[k]);
+    pantallaActual = 0;
+
+    // Resetear todas las pantallas
+    document.querySelectorAll('.faq-pantalla').forEach(p => p.classList.remove('activa'));
+    document.getElementById('p0').classList.add('activa');
+
+    // Resetear opciones
+    document.querySelectorAll('.faq-opcion').forEach(b => b.classList.remove('seleccionada'));
+    document.querySelectorAll('.faq-respuesta').forEach(r => r.classList.remove('visible'));
+    document.querySelectorAll('.faq-btn-sig').forEach(b => b.disabled = true);
+
+    actualizarProgreso();
+    window.scrollTo({ top: document.querySelector('.faq-panel').offsetTop - 100, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
